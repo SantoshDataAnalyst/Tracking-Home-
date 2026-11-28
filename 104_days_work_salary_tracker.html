@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>104 Days • Work & Salary Tracker</title>
+<style>
+:root{--bg:#09111f;--panel:#111e30;--panel2:#192a40;--line:#2b405a;--txt:#f3f7fc;--muted:#9aabc0;--green:#39d6a0;--gold:#ffc36d;--red:#ff8585;--blue:#77b8ff}
+*{box-sizing:border-box}body{margin:0;padding:18px 12px 45px;background:radial-gradient(ellipse at 50% -10%,#244465 0%,#0c1727 46%,#080f1b 100%);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:1020px;margin:auto}.hero,.panel{background:linear-gradient(145deg,#15263b,#101c2c);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 35px #0003}.hero{padding:23px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}.hero h1{font-size:clamp(27px,5vw,40px);margin:7px 0}.muted{color:var(--muted)}.hero p{margin:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0 15px}.stat{padding:14px;border:1px solid #ffffff14;background:#ffffff08;border-radius:15px}.stat small{color:var(--muted);display:block;font-size:12px}.stat b{font-size:clamp(22px,4vw,31px);display:block;margin-top:5px}.green{color:var(--green)}.gold{color:var(--gold)}.progressline{display:flex;justify-content:space-between;font-size:13px;margin:17px 0 8px}.track{height:12px;background:#08111c;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#18a879,#6be9b8);transition:.2s}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.panel{padding:18px;margin-top:15px}.panel h2{font-size:18px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin:0 0 14px}.money{font-size:25px;font-weight:800}.moneyrow{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:13px}.moneyrow:last-child{border:0}.chart{width:100%;height:220px;display:block}.daylist{display:grid;gap:10px}.dayrow{display:grid;grid-template-columns:70px 1fr 100px 112px 100px;align-items:center;gap:10px;padding:11px;background:#ffffff07;border:1px solid #ffffff12;border-radius:13px}.daynum{font-weight:800}.daynum small{display:block;font-size:10px;color:var(--muted);font-weight:500}.dateinput,input,button{font:inherit}input[type=date],input[type=number]{background:#0b1726;color:var(--txt);border:1px solid #3b506b;border-radius:9px;padding:9px;width:100%;min-width:0}input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}.check{display:flex;align-items:center;gap:7px;font-size:12px}.otlabel{font-size:11px;color:var(--muted);display:block;margin-bottom:4px}.sunday{font-size:11px;color:var(--gold);margin-top:4px}.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}button{border:1px solid #405774;background:#1b2e45;color:var(--txt);border-radius:10px;padding:10px 13px;cursor:pointer;font-weight:650}button.primary{background:var(--green);color:#06251a;border-color:var(--green)}button.warn{color:#ffc0c0;border-color:#744b55}.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.tag{display:inline-block;border-radius:99px;padding:4px 8px;background:#173c35;color:#8ff0ca;font-size:10px}.foot{color:#778ba4;text-align:center;font-size:11px;margin:20px 0}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--green)}.dot.gold{background:var(--gold)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.dayrow{grid-template-columns:54px 1fr 85px;gap:7px}.dayrow .datebox{grid-column:2/4}.dayrow .sunbox{grid-column:1/4;display:flex;align-items:center;gap:12px}.dayrow .sunbox .check{margin:0}.dayrow .sunbox input{max-width:100px}.settings{grid-template-columns:1fr 1fr}.panel{padding:14px}}
+</style></head>
+<body><main class="wrap">
+<header class="hero">
+ <div class="eyebrow">YOUR WORK • OT • SALARY JOURNEY</div><h1>104 Days Challenge 🚀</h1><p class="muted">Har tick tumhe ghar jaane ke goal ke kareeb le jaata hai.</p>
+ <div class="stats">
+  <div class="stat"><small>Kaam complete</small><b class="green" id="doneCount">13</b></div>
+  <div class="stat"><small>Working days baaki</small><b class="gold" id="leftCount">91</b></div>
+  <div class="stat"><small>OT hours</small><b id="otHours">0</b></div>
+  <div class="stat"><small>Sunday duty</small><b id="sundayCount">0</b></div>
+ </div>
+ <div class="progressline"><span>Overall progress</span><b id="pct">12.5%</b></div><div class="track"><div class="fill" id="bar"></div></div>
+</header>
+<div class="grid2">
+ <section class="panel"><h2>💰 Salary estimate</h2><p class="hint">Tumhari batayi rates ke hisaab se estimate</p><div class="money green" id="net">₹8,750</div><div class="muted" style="font-size:11px">Estimated net earning (deduction ke baad)</div>
+  <div class="moneyrow"><span>Basic earning</span><b id="basic">₹8,750</b></div>
+  <div class="moneyrow"><span>OT earning (₹124/hour)</span><b id="otPay">₹0</b></div>
+  <div class="moneyrow"><span>Sunday duty (₹1,500 each)</span><b id="sunPay">₹0</b></div>
+  <div class="moneyrow"><span>Estimated deduction</span><b id="deduct">−₹0</b></div>
+ </section>
+ <section class="panel"><h2>📊 Progress graph</h2><p class="hint">Completed working days vs remaining days</p><canvas id="chart" class="chart" aria-label="Work progress graph"></canvas><div class="legend"><span><i class="dot"></i>Complete</span><span><i class="dot gold"></i>Remaining</span></div></section>
+</div>
+<section class="panel"><h2>⚙️ Salary settings</h2><p class="hint">Default values tumhari di hui details se bhari hain. Zarurat ho to edit kar sakte ho.</p>
+ <div class="settings">
+  <div class="field"><label>Monthly basic salary (₹)</label><input id="salary" type="number" min="0" value="17500"></div>
+  <div class="field"><label>OT per hour (₹)</label><input id="rate" type="number" min="0" value="124"></div>
+  <div class="field"><label>Sunday duty pay (₹)</label><input id="sunRate" type="number" min="0" value="1500"></div>
+  <div class="field"><label>Monthly deduction (₹)</label><input id="deduction" type="number" min="0" value="3000"></div>
+  <div class="field"><label>Days per salary month</label><input id="monthDays" type="number" min="1" value="26"></div>
+  <div class="field"><label>Starting date</label><input id="startDate" type="date" value="2026-11-16"></div>
+ </div>
+</section>
+<section class="panel"><h2>🗓️ Daily tracker</h2><p class="hint">Date select karo, kaam complete tick karo, OT hours likho. Sunday duty alag se tick karne par ₹1,500 add hoga.</p>
+ <div class="btns" style="margin:0 0 13px"><button class="primary" id="next">Next day complete ✓</button><button id="allDates">Dates auto-fill</button><button class="warn" id="reset">Reset all data</button></div>
+ <div class="daylist" id="dayList"></div>
+</section>
+<p class="foot">Data isi browser/device mein save hota hai. Browser data clear karne par tracker reset ho sakta hai. Salary estimate hai; actual payslip company ke calculation par depend karegi.</p>
+</main>
+<script>
+const TOTAL=104,KEY='work104_salary_tracker_v2';
+const defaults={done:Array.from({length:13},(_,i)=>i+1),dates:[],ot:{},sundays:[],settings:{salary:17500,rate:124,sunRate:1500,deduction:3000,monthDays:26,startDate:'2026-11-16'}};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||defaults}catch(e){data=defaults}
+data.done=Array.isArray(data.done)?data.done:defaults.done;data.dates=data.dates||[];data.ot=data.ot||{};data.sundays=data.sundays||[];data.settings={...defaults.settings,...(data.settings||{})};
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function dateAt(index){if(data.dates[index])return data.dates[index];let d=new Date(data.settings.startDate+'T12:00:00');d.setDate(d.getDate()+index);return d.toISOString().slice(0,10)}
+function money(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function drawChart(done,left){const c=$('chart'),ctx=c.getContext('2d'),w=c.clientWidth,h=220,dpr=window.devicePixelRatio||1;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);const vals=[done,left],colors=['#39d6a0','#ffc36d'],labels=['Complete','Remaining'],max=TOTAL;const base=h-38,top=18,barW=Math.min(90,w*.22),gap=45,start=w/2-barW-gap/2;vals.forEach((v,i)=>{let bh=(base-top)*v/max,x=start+i*(barW+gap),y=base-bh;ctx.fillStyle='#23374e';ctx.beginPath();ctx.roundRect(x,top,barW,base-top,9);ctx.fill();ctx.fillStyle=colors[i];ctx.beginPath();ctx.roundRect(x,y,barW,bh,9);ctx.fill();ctx.fillStyle='#f2f6fb';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText(v,x+barW/2,Math.max(13,y-7));ctx.fillStyle='#a9b8ca';ctx.font='12px system-ui';ctx.fillText(labels[i],x+barW/2,h-13)})}
+function update(){
+ const s=data.settings,done=data.done.length,left=TOTAL-done,otH=Object.values(data.ot).reduce((a,b)=>a+(Number(b)||0),0),sun=data.sundays.length;
+ const basic=done*(Number(s.salary)||0)/(Number(s.monthDays)||26),otPay=otH*(Number(s.rate)||0),sunPay=sun*(Number(s.sunRate)||0);
+ // Deduction accrues proportionally by 26 completed working days.
+ const deduction=Math.floor(done/(Number(s.monthDays)||26))*(Number(s.deduction)||0);
+ $('doneCount').textContent=done;$('leftCount').textContent=left;$('otHours').textContent=otH;$('sundayCount').textContent=sun;
+ $('pct').textContent=(done/TOTAL*100).toFixed(1)+'%';$('bar').style.width=(done/TOTAL*100)+'%';
+ $('basic').textContent=money(basic);$('otPay').textContent=money(otPay);$('sunPay').textContent=money(sunPay);$('deduct').textContent='−'+money(deduction);$('net').textContent=money(basic+otPay+sunPay-deduction);
+ drawChart(done,left);
+}
+function render(){
+ const list=$('dayList');list.innerHTML='';
+ for(let i=1;i<=TOTAL;i++){
+  const date=dateAt(i-1),isDone=data.done.includes(i),isSun=data.sundays.includes(i),row=document.createElement('div');row.className='dayrow';
+  row.innerHTML=`<div class="daynum">Day ${i}<small>${isDone?'Complete':'Pending'}</small></div>
+   <label class="check"><input type="checkbox" class="workcheck" ${isDone?'checked':''}>Work done</label>
+   <div class="datebox"><span class="otlabel">Date</span><input type="date" class="dateinput" value="${date}"></div>
+   <div><label class="otlabel">OT hours</label><input type="number" class="othours" min="0" max="24" step=".5" placeholder="0" value="${data.ot[i]??''}"></div>
+   <div class="sunbox"><label class="check"><input type="checkbox" class="suncheck" ${isSun?'checked':''}>Sunday duty</label><div class="sunday">${isSun?'₹'+Number(data.settings.sunRate).toLocaleString('en-IN')+' added':'Sunday OT'}</div></div>`;
+  row.querySelector('.workcheck').addEventListener('change',e=>{data.done=e.target.checked?[...data.done,i]:data.done.filter(x=>x!==i);persist();update();row.querySelector('.daynum small').textContent=e.target.checked?'Complete':'Pending'});
+  row.querySelector('.dateinput').addEventListener('change',e=>{data.dates[i-1]=e.target.value;persist()});
+  row.querySelector('.othours').addEventListener('change',e=>{let v=Math.max(0,Math.min(24,Number(e.target.value)||0));if(v)data.ot[i]=v;else delete data.ot[i];persist();update()});
+  row.querySelector('.suncheck').addEventListener('change',e=>{data.sundays=e.target.checked?[...data.sundays,i]:data.sundays.filter(x=>x!==i);persist();update();row.querySelector('.sunday').textContent=e.target.checked?'₹'+Number(data.settings.sunRate).toLocaleString('en-IN')+' added':'Sunday OT'});
+  list.appendChild(row);
+ }
+ update();
+}
+['salary','rate','sunRate','deduction','monthDays','startDate'].forEach(id=>$(id).value=data.settings[id]);
+['salary','rate','sunRate','deduction','monthDays','startDate'].forEach(id=>$(id).addEventListener('change',e=>{data.settings[id]=e.target.type==='number'?Number(e.target.value):e.target.value;persist();render()}));
+$('next').onclick=()=>{for(let i=1;i<=TOTAL;i++)if(!data.done.includes(i)){data.done.push(i);persist();render();return}alert('104 din ka target complete! 🎉')};
+$('allDates').onclick=()=>{data.dates=[];for(let i=0;i<TOTAL;i++){let d=new Date(data.settings.startDate+'T12:00:00');d.setDate(d.getDate()+i);data.dates[i]=d.toISOString().slice(0,10)}persist();render()};
+$('reset').onclick=()=>{if(confirm('Saare ticks, OT aur Sunday entries reset kar dein?')){data={...defaults,done:[],dates:[],ot:{},sundays:[],settings:{...data.settings}};persist();render()}};
+window.addEventListener('resize',update);render();
+</script></body></html>
